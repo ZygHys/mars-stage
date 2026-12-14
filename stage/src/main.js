@@ -254,6 +254,7 @@ ui.innerHTML = `
     <button class="tab" data-panel="video" title="大屏放视频">视频</button>
     <button class="tab" data-panel="help" title="操作说明">?</button>
     <span class="clock"><output id="sceneClockMini">15:00</output></span>
+    <button class="tab fanTag" data-panel="help" title="点开看完整声明">非官方粉丝作品</button>
   </div>
   <div class="panel" data-for="stage" hidden>
     <label>圆环<select id="rings">${opt(LAYOUT.rings.formations)}</select></label>
@@ -314,7 +315,11 @@ ui.innerHTML = `
     <button id="vidPause">暂停</button><button id="vidMute">静音</button><button id="vidInteract" hidden aria-pressed="false" title="网页播放器藏在三维画面后面点不到；按下后临时浮出来，可以点暂停、调音量">操作播放器</button><button id="vidOne" hidden title="所有大屏共用一个播放器、同步播放：浏览器会问要不要共享此标签页，点“共享”">只加载一路</button><button id="vidMulti" hidden title="不共享标签页时的后备：每块屏各开一个播放器，不同步、较卡">每屏单独加载（不同步）</button><button id="vidStop">恢复原画面</button>
     <div class="vidStatus" id="vidStatus">本地文件和 .mp4 直链直接贴到屏面上；B 站、YouTube 只加载一个播放器，共享本标签页后同步铺到所有大屏</div>
   </div>
-  <div class="panel help" data-for="help" hidden><div class="hint" id="hint"></div></div>`;
+  <div class="panel help" data-for="help" hidden><div class="hint" id="hint"></div>
+    <div class="disclaim"><b>非官方粉丝作品</b>　本网页由个人粉丝根据公开的现场照片和视频自行制作，与华晨宇本人、其工作室和经纪公司、火星演唱会主办方均无关联，也未获得他们的授权或认可。<br>
+    华晨宇的姓名与形象、「火星演唱会」名称与标志、舞台与舞美设计、歌曲及现场影像，权利均归原权利人所有。本作品免费、不用于任何商业用途。<br>
+    权利人如认为内容不妥，请在 <a href="https://github.com/ZygHys/mars-stage/issues" target="_blank" rel="noopener">GitHub Issues</a> 留言，会尽快处理。代码按 <a href="https://github.com/ZygHys/mars-stage/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a> 许可，许可不包括上述第三方权利。</div>
+  </div>`;
 let openPanel = null;
 function showPanel(name) {
   openPanel = openPanel === name ? null : name;

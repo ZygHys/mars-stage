@@ -1,4 +1,4 @@
-const CACHE = 'mars-stage-83f8ab5';
+const CACHE = 'mars-stage-b07e8c4';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
